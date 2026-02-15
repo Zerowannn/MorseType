@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MorseType — Typing Test</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/typing.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">MorseType</div>
+    <nav class="menu" aria-label="Controls">
+      <label for="modeSelect" class="nav-label">Mode</label>
+      <select id="modeSelect" class="nav-select" aria-label="Mode">
+        <option value="easy">Easy</option>
+        <option value="hard">Hard</option>
+        <option value="pro">Professional</option>
+      </select>
+      <label for="sessionSelect" class="nav-label">Length</label>
+      <select id="sessionSelect" class="nav-select" aria-label="Session length">
+        <option value="30">30s</option>
+        <option value="60" selected>60s</option>
+        <option value="120">120s</option>
+      </select>
+      <button id="startBtn" class="nav-btn">Start</button>
+      <button id="resetBtn" class="nav-btn">Reset</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <aside class="morse-chart" aria-hidden="true">
+      <h3>Morse Chart</h3>
+      <div class="chart-grid">
+        <span>A ·−</span><span>B −···</span><span>C −·−·</span><span>D −··</span>
+        <span>E ·</span><span>F ··−·</span><span>G −−·</span><span>H ····</span>
+        <span>I ··</span><span>J ·−−−</span><span>K −·−</span><span>L ·−··</span>
+        <span>M −−</span><span>N −·</span><span>O −−−</span><span>P ·−−·</span>
+        <span>Q −−·−</span><span>R ·−·</span><span>S ···</span><span>T −</span>
+        <span>U ··−</span><span>V ···−</span><span>W ·−−</span><span>X −··−</span>
+        <span>Y −·−−</span><span>Z −−··</span>
+      </div>
+    </aside>
+
+    <section class="game-area" aria-live="polite">
+      <div class="target-box">
+        <div class="target-text" id="targetText">Press Start</div>
+        <div class="morse-preview" id="morsePreview">···· · ·−·· ·−·· −−−</div>
+      </div>
+      <div class="input-box">
+        <div class="input-display" id="inputDisplay" aria-live="assertive"></div>
+        <div class="keypad" role="group" aria-label="Morse keypad">
+          <button class="key key-primary" data-symbol="." id="dotBtn" aria-label="Dot">·</button>
+          <button class="key key-primary" data-symbol="-" id="dashBtn" aria-label="Dash">−</button>
+          <button class="key" data-symbol=" " id="spaceBtn" aria-label="Space">Space</button>
+          <button class="key key-utility" id="backspaceBtn" aria-label="Backspace">⌫</button>
+        </div>
+        <p class="hint">Tip: use on-screen buttons (mobile) or keyboard <kbd>.</kbd> <kbd>-</kbd> <kbd>Space</kbd>. Press Start or type to begin.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="stat">⏱ Time left: <span id="timeStat">0s</span></div>
+    <div class="stat">✅ Accuracy: <span id="accuracyStat">100%</span></div>
+    <div class="stat">⚡ CPM: <span id="cpmStat">0</span></div>
+  </footer>
+
+  <div id="resultsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+    <div class="modal-card" role="document">
+      <h2 id="resultsTitle">Session Results</h2>
+      <div class="results-grid">
+        <div>Time:</div><div id="resTime">0s</div>
+        <div>Letters solved:</div><div id="resSolved">0</div>
+        <div>Mistakes:</div><div id="resMistakes">0</div>
+        <div>Accuracy:</div><div id="resAccuracy">100%</div>
+        <div>CPM:</div><div id="resCpm">0</div>
+      </div>
+      <div class="modal-actions">
+        <button id="retryBtn" class="nav-btn">Retry</button>
+        <button id="closeBtn" class="nav-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="keycatcher" class="visually-hidden" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+  <script src="js/state.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/test.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

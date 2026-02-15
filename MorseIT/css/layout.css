@@ -1,0 +1,85 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.logo {
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 1.2rem;
+  letter-spacing: 0.6px;
+}
+
+.menu {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.main {
+  display: flex;
+  gap: 20px;
+  padding: 18px;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.morse-chart {
+  min-width: 200px;
+  background: var(--panel-2);
+  padding: 14px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.game-area {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.footer {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background: var(--panel);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.stat {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 780px) {
+  .main {
+    padding: 12px;
+    gap: 12px;
+  }
+  .morse-chart {
+    order: 2;
+  }
+  .game-area {
+    flex-direction: column;
+  }
+}
